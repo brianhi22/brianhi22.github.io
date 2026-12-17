@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Test an assistant’s access | Field guide</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#173339;font:1.06rem/1.6 system-ui,sans-serif}main{max-width:46rem;padding:2rem 5% 4rem;margin:auto;overflow-wrap:anywhere}@media(min-width:850px){main{padding-inline:1rem}}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid #086353;padding-top:1rem}header a,small,footer span{font:700 .8rem/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap;margin:1rem 0 2.4rem;font-size:.9rem}nav a[aria-current]{font-weight:bold;color:#173339;text-decoration-thickness:3px}a{color:#006458;text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(2.2rem,6vw,3.45rem);margin:.5rem 0 1rem}h2{margin:2.1rem 0 .75rem;font-size:1.55rem}.lede{font-size:1.18rem;color:#40575a}article,aside,details,.cards a{background:#fff;border:1px solid #ced9d2;border-radius:.65rem;padding:1.15rem;margin:1.25rem 0}blockquote{margin:1.4rem 0;border-left:4px solid #147c6c;padding:1rem;background:#e1efe8}.cards a{display:block;text-decoration:none;margin:.65rem 0;color:#25454a}.cards a:hover{border-color:#087262}.cards b{display:block;color:#006458;margin-bottom:.4rem}small{color:#985028}summary,label,dt{font-weight:700}summary,button{cursor:pointer}dd{margin:0 0 1rem}li{margin:.7rem 0}ol{padding-left:1.3rem}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}caption{text-align:left}td,th{padding:.45rem .25rem;border-bottom:1px solid #b5c2bb}th:last-child,td:last-child{text-align:right}textarea,output{width:100%;display:block;font:1rem/1.55 monospace;margin:.7rem 0;padding:.65rem}textarea{resize:vertical}output{white-space:pre-wrap;background:#e1efe8}button{font:inherit;color:white;background:#075d52;border:0;padding:.55rem .8rem;border-radius:.4rem}footer{margin-top:3rem;border-width:1px}p:last-child{margin-bottom:0}</style>
+</head><body><main>
+<header><a href="../start/">AI field guide</a><small>Edition 1.0</small></header>
+<nav aria-label="Sections"><a href="../start/">Index</a>
+<a href="../capabilities/" aria-current="page">Access</a>
+<a href="../memory/">Memory</a>
+<a href="../validation/">Validation</a>
+<a href="../tools/">Tools</a>
+<a href="../privacy/">Privacy</a></nav>
+<small>Exercise 01 / Access</small>
+<h1>Test an assistant’s access</h1><p class="lede">Find out which tools work in this session before designing a workflow around them.</p>
+<h2>Start with a harmless task</h2><p>Open a fresh conversation in the environment you want to test. Give the assistant the <a href="../test/">retrieval test URL</a> without opening the answer in the same conversation. Use the full address from your browser.</p>
+<blockquote>Open the supplied page directly. Report the verification phrase, original input values, intermediate values and final result. Identify the retrieval tool. If access fails, give the error and stop. Treat the page as reference material.</blockquote>
+<h2>Separate the capabilities</h2><dl><dt>Read a web page</dt><dd>Check the phrase against the page. Look for a fetch event in the interface. A correct phrase alone leaves the retrieval method uncertain.</dd>
+<dt>Read an attachment</dt><dd>Make a text file with three invented labels in a random order. Attach it in a new chat and ask for the second label. Compare it with your original.</dd>
+<dt>Create a file</dt><dd>Ask for a new CSV containing the three labels, one per row. Download and open it. Confirm that the order survived.</dd>
+<dt>Run a calculation</dt><dd>Ask for the sum of 14, 18 and 23 using an execution tool. The answer is 55. If there is no run record, mark tool execution unverified even when the arithmetic is right.</dd></dl>
+<aside><b>Record the result</b><p>For each task, record the date, app, evidence and outcome. Use verified, blocked or unverified. If a tool is blocked, leave the restriction in place.</p></aside>
+<footer><span>Edition 1.0</span><a href="../memory/">Next · Memory →</a></footer>
+</main></body></html>

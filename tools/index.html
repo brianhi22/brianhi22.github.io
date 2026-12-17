@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Build a small browser tool | Field guide</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#173339;font:1.06rem/1.6 system-ui,sans-serif}main{max-width:46rem;padding:2rem 5% 4rem;margin:auto;overflow-wrap:anywhere}@media(min-width:850px){main{padding-inline:1rem}}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid #086353;padding-top:1rem}header a,small,footer span{font:700 .8rem/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap;margin:1rem 0 2.4rem;font-size:.9rem}nav a[aria-current]{font-weight:bold;color:#173339;text-decoration-thickness:3px}a{color:#006458;text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(2.2rem,6vw,3.45rem);margin:.5rem 0 1rem}h2{margin:2.1rem 0 .75rem;font-size:1.55rem}.lede{font-size:1.18rem;color:#40575a}article,aside,details,.cards a{background:#fff;border:1px solid #ced9d2;border-radius:.65rem;padding:1.15rem;margin:1.25rem 0}blockquote{margin:1.4rem 0;border-left:4px solid #147c6c;padding:1rem;background:#e1efe8}.cards a{display:block;text-decoration:none;margin:.65rem 0;color:#25454a}.cards a:hover{border-color:#087262}.cards b{display:block;color:#006458;margin-bottom:.4rem}small{color:#985028}summary,label,dt{font-weight:700}summary,button{cursor:pointer}dd{margin:0 0 1rem}li{margin:.7rem 0}ol{padding-left:1.3rem}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}caption{text-align:left}td,th{padding:.45rem .25rem;border-bottom:1px solid #b5c2bb}th:last-child,td:last-child{text-align:right}textarea,output{width:100%;display:block;font:1rem/1.55 monospace;margin:.7rem 0;padding:.65rem}textarea{resize:vertical}output{white-space:pre-wrap;background:#e1efe8}button{font:inherit;color:white;background:#075d52;border:0;padding:.55rem .8rem;border-radius:.4rem}footer{margin-top:3rem;border-width:1px}p:last-child{margin-bottom:0}</style>
+</head><body><main>
+<header><a href="../start/">AI field guide</a><small>Edition 1.0</small></header>
+<nav aria-label="Sections"><a href="../start/">Index</a>
+<a href="../capabilities/">Access</a>
+<a href="../memory/">Memory</a>
+<a href="../validation/">Validation</a>
+<a href="../tools/" aria-current="page">Tools</a>
+<a href="../privacy/">Privacy</a></nav>
+<small>Exercise 04 / Tools</small>
+<h1>Build a small browser tool</h1><p class="lede">Turn a repeated check into a reusable calculator. This one counts repeated labels in a list.</p>
+<h2>Try the duplicate counter</h2><p>Enter one fictional label per line. Blank lines and outer spaces are ignored. Capitalization matters. The calculation runs in this tab. The counter has no upload or save function.</p>
+<article><label for="labels">Sample labels</label><textarea id="labels" rows="6" autocomplete="off" spellcheck="false">Fern
+Oak
+Fern
+Elm
+Oak
+Fern</textarea><div><button id="reset">Reset sample</button> <button id="clear">Clear</button></div><output id="report" aria-live="polite"></output><noscript>Enable JavaScript to try the counter or work through the example below.</noscript></article>
+<h2>Check the behavior</h2><p>The sample has six entries, three unique labels and three extra copies. Fern occurs three times and Oak twice. Change the last Fern to fern. You should see four unique labels and two extra copies.</p>
+<h2>Adapt the design</h2><blockquote>Build a single HTML file with embedded CSS and JavaScript. Count exact labels after trimming outer spaces. Ignore blank lines and preserve case. Display each repeated label and its count. Render input as plain text. Include a reset button, an empty state and tests for the example above. Avoid network calls and persistent storage.</blockquote>
+<p>Before reusing a generated tool, inspect its code and compare its output with a hand calculation. Use synthetic inputs for the first run.</p><script>function summarize(raw){
+ const labels=raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const counts=new Map();
+ for(const label of labels) counts.set(label,(counts.get(label)||0)+1);
+ const repeats=[...counts].filter(([key,n])=>n>1);
+ return [labels.length,counts.size,labels.length-counts.size,repeats];
+}
+const input=document.getElementById('labels'),out=document.getElementById('report'),sample=input.value;
+function render(){
+ const [total,unique,extra,dups]=summarize(input.value);
+ out.textContent=total ? total+' entries · '+unique+' unique · '+extra+' extra copies\n'+(dups.map(([key,n])=>key+' × '+n).join('\n')||'No repeats') : 'Enter at least one label.';
+}
+input.oninput=render;
+document.getElementById('reset').onclick=()=>{input.value=sample;render()};
+document.getElementById('clear').onclick=()=>{input.value='';render();input.focus()};
+render();</script>
+<footer><span>Edition 1.0</span><a href="../privacy/">Next · Privacy →</a></footer>
+</main></body></html>

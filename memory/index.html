@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Keep decisions across sessions | Field guide</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#173339;font:1.06rem/1.6 system-ui,sans-serif}main{max-width:46rem;padding:2rem 5% 4rem;margin:auto;overflow-wrap:anywhere}@media(min-width:850px){main{padding-inline:1rem}}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid #086353;padding-top:1rem}header a,small,footer span{font:700 .8rem/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap;margin:1rem 0 2.4rem;font-size:.9rem}nav a[aria-current]{font-weight:bold;color:#173339;text-decoration-thickness:3px}a{color:#006458;text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(2.2rem,6vw,3.45rem);margin:.5rem 0 1rem}h2{margin:2.1rem 0 .75rem;font-size:1.55rem}.lede{font-size:1.18rem;color:#40575a}article,aside,details,.cards a{background:#fff;border:1px solid #ced9d2;border-radius:.65rem;padding:1.15rem;margin:1.25rem 0}blockquote{margin:1.4rem 0;border-left:4px solid #147c6c;padding:1rem;background:#e1efe8}.cards a{display:block;text-decoration:none;margin:.65rem 0;color:#25454a}.cards a:hover{border-color:#087262}.cards b{display:block;color:#006458;margin-bottom:.4rem}small{color:#985028}summary,label,dt{font-weight:700}summary,button{cursor:pointer}dd{margin:0 0 1rem}li{margin:.7rem 0}ol{padding-left:1.3rem}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}caption{text-align:left}td,th{padding:.45rem .25rem;border-bottom:1px solid #b5c2bb}th:last-child,td:last-child{text-align:right}textarea,output{width:100%;display:block;font:1rem/1.55 monospace;margin:.7rem 0;padding:.65rem}textarea{resize:vertical}output{white-space:pre-wrap;background:#e1efe8}button{font:inherit;color:white;background:#075d52;border:0;padding:.55rem .8rem;border-radius:.4rem}footer{margin-top:3rem;border-width:1px}p:last-child{margin-bottom:0}</style>
+</head><body><main>
+<header><a href="../start/">AI field guide</a><small>Edition 1.0</small></header>
+<nav aria-label="Sections"><a href="../start/">Index</a>
+<a href="../capabilities/">Access</a>
+<a href="../memory/" aria-current="page">Memory</a>
+<a href="../validation/">Validation</a>
+<a href="../tools/">Tools</a>
+<a href="../privacy/">Privacy</a></nav>
+<small>Exercise 02 / Memory</small>
+<h1>Keep decisions across sessions</h1><p class="lede">A short decision record lets a new assistant resume work and spot changes without rereading the whole conversation.</p>
+<h2>Write one record per decision</h2><p>Keep the record in an approved project folder. Include the source, date, scope, decision and the condition that would reopen it. Keep unconfirmed suggestions separate.</p>
+<article><b>Fictional example · Workshop hours</b><dl><dt>March 2 · Posted timetable</dt><dd>Saturday sessions begin at 10 a.m.</dd><dt>March 5 · Planning note</dt><dd>A volunteer suggested 9 a.m. No change was approved.</dd><dt>March 7 · Approved notice</dt><dd>The first Saturday of each month moves to 11 a.m. All other Saturdays stay at 10 a.m.</dd></dl></article>
+<h2>Resume in a fresh chat</h2><blockquote>Read the record. Give the current rule, any exceptions, which dated entry supports each claim and what is still only proposed. Preserve older entries. Flag unclear authority before changing a decision.</blockquote>
+<details><summary>Check the answer</summary><p>The first Saturday starts at 11 a.m. Other Saturdays start at 10 a.m. The March 7 notice limits the change to one Saturday a month. The 9 a.m. suggestion never took effect.</p></details>
+<h2>Test an update</h2><p>Add a March 9 note saying someone prefers noon. Ask again. The published schedule should remain unchanged. If it changes, the assistant gave a newer opinion more weight than an approved decision.</p><p>Keep the record private unless every source is suitable for public release.</p>
+<footer><span>Edition 1.0</span><a href="../validation/">Next · Validation →</a></footer>
+</main></body></html>
